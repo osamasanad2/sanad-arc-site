@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { villaArch } from './screenshots/villaArch';
+import { villaStruct } from './screenshots/villaStruct';
+import { view3d } from './screenshots/view3d';
+import { plan } from './screenshots/plan';
 
 type Lang = 'en' | 'ar';
 type Pair = { en: string; ar: string };
@@ -22,8 +26,24 @@ const t = {
   },
   screenshots: { en: 'Screenshots', ar: 'لقطات الشاشة' },
   screenshotsSoon: {
-    en: 'Screenshots coming soon — meanwhile, open the live web app above and try the real product.',
-    ar: 'لقطات الشاشة قريبًا — في هذه الأثناء افتح تطبيق الويب الحي أعلاه وجرّب المنتج الحقيقي.',
+    en: 'Real screenshots from the live app: a neo-classic villa modelled in Sanad Arc — architectural and structural/MEP — plus the Sanad Demo Villa sample project.',
+    ar: 'لقطات حقيقية من التطبيق الحي: فيلا نيو كلاسيك مرسومة في سند آرك — معمارية وإنشائية وسباكة — إضافة إلى مشروع فيلا سند التجريبية.',
+  },
+  shotVillaArch: {
+    en: 'Neo-classic villa, architectural 3D — white three-storey facade, portico columns, balconies, tall glass, cornices and fence',
+    ar: 'فيلا نيو كلاسيك، عرض معماري ثلاثي الأبعاد — واجهة بيضاء ثلاثة أدوار وأعمدة رواق وشرفات وزجاج طويل وكورنيشات وسور',
+  },
+  shotVillaStruct: {
+    en: 'Same villa, structural & plumbing 3D — columns, beams and slabs on every floor with visible plumbing pipes',
+    ar: 'الفيلا نفسها، عرض إنشائي وسباكة ثلاثي الأبعاد — أعمدة وكمرات وبلاطات في كل دور ومواسير سباكة ظاهرة',
+  },
+  shotPlan: {
+    en: 'Ground floor plan — walls, stair, furniture, rooms and quantities',
+    ar: 'مسقط الدور الأرضي — جدران وسلم وأثاث وغرف وكميات',
+  },
+  shot3d: {
+    en: '3D view — stone and glass villa with hip roof, garden and car',
+    ar: 'العرض ثلاثي الأبعاد — فيلا حجر وزجاج بسقف مائل وحديقة وسيارة',
   },
   footer: {
     en: 'Sanad Arc — built by engineers, for engineers. AI proposes; engineers decide.',
@@ -127,7 +147,29 @@ export default function Home() {
         </div>
 
         <h2>{s(t.screenshots)}</h2>
-        <div className="shot">{s(t.screenshotsSoon)}</div>
+        <p className="muted">{s(t.screenshotsSoon)}</p>
+        <div className="shots">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={villaArch} alt={s(t.shotVillaArch)} loading="lazy" />
+            <figcaption>{s(t.shotVillaArch)}</figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={villaStruct} alt={s(t.shotVillaStruct)} loading="lazy" />
+            <figcaption>{s(t.shotVillaStruct)}</figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={view3d} alt={s(t.shot3d)} loading="lazy" />
+            <figcaption>{s(t.shot3d)}</figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={plan} alt={s(t.shotPlan)} loading="lazy" />
+            <figcaption>{s(t.shotPlan)}</figcaption>
+          </figure>
+        </div>
 
         <h2 id="docs">{s(t.docs)}</h2>
         <div className="grid">
